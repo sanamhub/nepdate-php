@@ -11,8 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- `sanamhub/nepdate-patro` requires exactly the same `sanamhub/nepdate` version (ADR-0009), not a caret range.
-- Every operation is faster, with the same results (ADR-0008). Measured before and after on the
+- `sanamhub/nepdate-patro` requires exactly the same `sanamhub/nepdate` version, not a caret range.
+- Every operation is faster, with the same results. Measured before and after on the
   same machine: AD to BS 2337 ns to 684 ns, adding days 2035 ns to 884 ns, strict parse 2524 ns to
   1082 ns, patro `info` 1979 ns to 351 ns, a patro month grid 112 µs to 24 µs.
   - The calendar is one table of month starts; a conversion reads it once.
@@ -25,7 +25,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in these packages; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in these packages; released with the family on the 1.0 line.
 
 ## [0.2.0-rc.1] - 2026-11-03
 
@@ -45,7 +45,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Serialization: `JsonSerializable`, `__toString`, and `fromJson`/`fromYmd`/`toYmd`.
 - The `nepdate-patro` package (BS 2077 to 2084): `Tithi`, `NepEvent` and `CalendarInfo`, `info()`
   for one day, `coverage()` for the data range, and `publicHolidays()` for the gazetted dates.
-- Vector suites for every file in `shared/spec/vectors`: the formatting matrix and pattern
+- Vector suites for every shared test vector file: the formatting matrix and pattern
   language, both parse files, the range files, the batch conversions, serialization, the
   `YYYYMMDD` integer, the year lengths and all 7,176 month boundaries.
 - `docs/API.md` with an example for every public item, and `composer docs:check` to run them.

@@ -6,7 +6,7 @@ namespace NepDate;
 
 /**
  * How {@see NepaliDate::addMonths()} and {@see NepaliDate::addYears()} handle a day past the
- * target month's end (ALGORITHM.md §8, D-02).
+ * target month's end (ALGORITHM.md §8).
  */
 enum MonthOverflow
 {

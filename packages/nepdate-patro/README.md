@@ -16,7 +16,7 @@ from the core [`sanamhub/nepdate`](https://packagist.org/packages/sanamhub/nepda
 the hub [`sanamhub/nepdate`](https://github.com/sanamhub/nepdate), which derives it from the C#
 original, [NepDate](https://github.com/RajuPrasai/NepDate).
 
-> **Status:** 1.0.0, on Packagist; the API is stable from 1.0 (hub ADR-0009). The data is
+> **Status:** 1.0.0, on Packagist; the API is stable from 1.0. The data is
 > informational, not an official calendar.
 
 ## Install

@@ -1,7 +1,7 @@
 # Competitors
 
-Which Bikram Sambat libraries a PHP user could choose instead, and what the benchmark protocol in
-`shared/spec/BENCHMARK.md` §7 asks of them. Numbers read **2026-11-03** from the Packagist API
+Which Bikram Sambat libraries a PHP user could choose instead, and what section 7 of the hub's
+[benchmark protocol](../shared/spec/BENCHMARK.md) asks of them. Numbers read **2026-11-03** from the Packagist API
 (`https://packagist.org/packages/<vendor>/<package>.json`, fields `downloads`, `versions[*].time`,
 `versions[*].license`, `versions[*].require.php`) and from each repository's GitHub page for the
 archived flag. Discovery: `https://packagist.org/search.json` with `nepali date`, `bikram sambat`,
