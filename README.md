@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/sanamhub/nepdate-php/actions/workflows/ci.yml"><img src="https://github.com/sanamhub/nepdate-php/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://packagist.org/packages/sanamhub/nepdate"><img src="https://img.shields.io/packagist/v/sanamhub/nepdate?include_prereleases&label=sanamhub%2Fnepdate&logo=packagist&logoColor=white" alt="sanamhub/nepdate on Packagist"></a>
-  <a href="https://packagist.org/packages/sanamhub/nepdate-patro"><img src="https://img.shields.io/packagist/v/sanamhub/nepdate-patro?include_prereleases&label=sanamhub%2Fnepdate-patro&logo=packagist&logoColor=white" alt="sanamhub/nepdate-patro on Packagist"></a>
+  <a href="https://packagist.org/packages/sanamhub/nepdate"><img src="https://img.shields.io/packagist/v/sanamhub/nepdate?label=sanamhub%2Fnepdate&logo=packagist&logoColor=white" alt="sanamhub/nepdate on Packagist"></a>
+  <a href="https://packagist.org/packages/sanamhub/nepdate-patro"><img src="https://img.shields.io/packagist/v/sanamhub/nepdate-patro?label=sanamhub%2Fnepdate-patro&logo=packagist&logoColor=white" alt="sanamhub/nepdate-patro on Packagist"></a>
   <img src="https://img.shields.io/badge/php-%5E8.3-777BB4?logo=php&logoColor=white" alt="PHP ^8.3">
   <a href="https://github.com/sanamhub/nepdate-php/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
@@ -17,7 +17,7 @@ formatting, parsing, ranges and fiscal years. Part of the NepDate family: the sh
 live in the hub [`sanamhub/nepdate`](https://github.com/sanamhub/nepdate); the C# original is
 [NepDate](https://github.com/RajuPrasai/NepDate).
 
-The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-php/blob/main/docs/API.md) and is stable from 1.0 ([ADR-0009](https://github.com/sanamhub/nepdate/blob/main/docs/adr/0009-what-1.0-promises.md)). Tithi, public holidays and events are informational, not an official calendar.
+The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-php/blob/main/docs/API.md) and is stable from 1.0. Tithi, public holidays and events are informational, not an official calendar.
 
 - Two Composer packages, released together with the same version: `sanamhub/nepdate` (namespace
   `NepDate`) and `sanamhub/nepdate-patro` (namespace `NepDate\Patro`) for tithi, public holidays
@@ -65,7 +65,7 @@ $date->yearLength(); // => 366
 ```
 
 The month enum and the year length replace the C# `MonthName` and `IsLeapYear()`. The length is the
-BS year length, 364 to 367 days (`D-12`), not a Gregorian leap year.
+BS year length, 364 to 367 days, not a Gregorian leap year.
 
 ```php
 $date = NepaliDate::fromBs(2081, 4, 15);
@@ -113,7 +113,7 @@ NepaliDate::toGregorianBatch([NepaliDate::min()])[0]->format('Y-m-d'); // => '18
 
 Months are whole numbers. When the day does not exist in the target month, `MonthOverflow::Clamp`
 (the default) uses the last day and `MonthOverflow::Spill` carries the extra days into the next
-month. A day difference is a signed integer: `daysUntil($other)` is `other - this` (`D-07`).
+month. A day difference is a signed integer: `daysUntil($other)` is `other - this`.
 
 ```php
 $date = NepaliDate::fromBs(2081, 4, 32);
@@ -169,7 +169,7 @@ $date->format('yyyy\M\M-\d\d'); // => '2081MM-dd'
 ## Parsing
 
 The strict parser takes year, month and day in that order with `- / . _ \ space | ।` as separators,
-and accepts Devanagari digits (`D-05`). The lenient parser also reads month names, era markers and
+and accepts Devanagari digits. The lenient parser also reads month names, era markers and
 any order of the three numbers.
 
 ```php
@@ -221,7 +221,7 @@ count(NepaliDateRange::forMonth(2081, 4)->weekendDays()); // => 8
 count(NepaliDateRange::singleDay(NepaliDate::fromBs(2081, 4, 15))->datesWithInterval(1)); // => 1
 ```
 
-Iterating a range yields every day from its start to its end, including 2199-12-30 (`D-16`).
+Iterating a range yields every day from its start to its end, including 2199-12-30.
 
 ```php
 $days = [];
@@ -263,7 +263,7 @@ $today->addDays(1)->isTomorrow($zone); // => true
 The core has no patro data. Install both packages:
 
 ```sh
-composer require "sanamhub/nepdate:^1.0@rc" "sanamhub/nepdate-patro:^1.0@rc"
+composer require sanamhub/nepdate sanamhub/nepdate-patro
 ```
 
 The functions live in the `NepDate\Patro` namespace (`use function NepDate\Patro\info;`) and answer
@@ -302,10 +302,9 @@ The design in short:
 - Immutable value objects; every operation returns a new date.
 - Errors are exceptions with a `kind()`, never a boolean or a silently wrong date.
 - The calendar tables are generated from the hub's data at build time and committed as PHP
-  constants; nothing is read at runtime
-  ([ADR-0003](https://github.com/sanamhub/nepdate-php/blob/main/docs/adr/0003-generated-tables.md)).
-- Every behavioural decision traces to the shared spec and to the golden vectors under
-  `shared/spec/vectors/`, 29,000 of which run in CI on every pull request.
+  constants; nothing is read at runtime.
+- Every behavioural decision traces to the shared spec and to the shared test vectors, 29,000
+  of which run in CI on every pull request.
 
 ## Supported versions
 
@@ -342,7 +341,7 @@ figures come from a run on an idle machine; the method, the machine and the numb
 
 The same calendar, with the same answers, for [C#](https://github.com/RajuPrasai/NepDate), [TypeScript](https://github.com/sanamhub/nepdate-typescript), [Python](https://github.com/sanamhub/nepdate-python), [Java](https://github.com/sanamhub/nepdate-java), [Dart](https://github.com/sanamhub/nepdate-dart), [Kotlin](https://github.com/sanamhub/nepdate-kotlin), [Go](https://github.com/sanamhub/nepdate-go), [Swift](https://github.com/sanamhub/nepdate-swift), [C++](https://github.com/sanamhub/nepdate-cpp), [C](https://github.com/sanamhub/nepdate-c), [Rust](https://github.com/sanamhub/nepdate-rust), [Ruby](https://github.com/sanamhub/nepdate-ruby), [Zig](https://github.com/sanamhub/nepdate-zig). Every library is listed at [nepdate.com](https://nepdate.com/).
 
-For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and NepDate for Android and iOS is coming soon.
+For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and the [nepdate command-line tool](https://nepdate.com/cli/) and NepDate for Android and iOS are coming soon.
 <!-- family:end -->
 
 ## Contributing

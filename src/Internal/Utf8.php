@@ -6,7 +6,7 @@ namespace NepDate\Internal;
 
 /**
  * The byte-level UTF-8 helpers the two parsers need (PARSING.md §1-2), written without
- * ext-mbstring so the library stays pure PHP (ADR-0001).
+ * ext-mbstring so the library stays pure PHP.
  *
  * A single byte is enough to recognise ASCII, and the lead byte gives the width of a multi-byte
  * character, so a scan needs no array of characters and no regular expression.

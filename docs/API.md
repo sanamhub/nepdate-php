@@ -1,8 +1,9 @@
 # The NepDate PHP API
 
 This is the reference for every public item of `sanamhub/nepdate` (namespace `NepDate`) and
-`sanamhub/nepdate-patro` (namespace `NepDate\Patro`). It is grouped like `shared/spec/API.md`, the
-inventory of the C# reference, and every group names the spec IDs it covers. Every example below
+`sanamhub/nepdate-patro` (namespace `NepDate\Patro`). It is grouped like the hub's
+[API list](https://github.com/sanamhub/nepdate/blob/main/spec/API.md), the inventory of the C#
+reference, and every group names the spec IDs it covers. Every example below
 runs in CI (`composer docs:check`), so the output shown is the output you get.
 
 Two conventions run through the whole API:
@@ -13,8 +14,8 @@ Two conventions run through the whole API:
 - **Values are immutable.** Every operation returns a new date or range; nothing is modified in
   place.
 
-Each intentional departure from the C# reference is marked with the `D-xx` row of
-`shared/spec/PARITY.md` that allows it.
+Each intentional departure from the C# reference is listed in the hub's
+[PARITY.md](https://github.com/sanamhub/nepdate/blob/main/spec/PARITY.md).
 
 ## Supported dates
 
@@ -27,9 +28,9 @@ lengths come from the BS table, 29 to 32 days, not from a fixed 30 or 31.
 |---|---|---|
 | `NepaliDate(int yearBs, int monthBs, int dayBs)` | `NepaliDate::fromBs(int $year, int $month, int $day): self` | Validates year, then month, then day. |
 | `NepaliDate(string rawNepaliDate)` | `NepaliDate::parse(string $text): self` | The strict parser, section 5. |
-| `NepaliDate(string rawNepaliDate, bool autoAdjust, bool monthInMiddle = true)` | not ported | `D-05`, `D-06`: no `autoAdjust` heuristics. |
+| `NepaliDate(string rawNepaliDate, bool autoAdjust, bool monthInMiddle = true)` | not ported | No `autoAdjust` heuristics. |
 | `NepaliDate(DateTime engDate)` | `NepaliDate::fromGregorian(DateTimeInterface $date): self` | Uses the date part only. |
-| `bool IsDefault { get; }` | not ported | `D-01`: no zero value, so no `IsDefault`. |
+| `bool IsDefault { get; }` | not ported | No zero value, so no `IsDefault`. |
 | `int Year { get; }` | `year(): int` | |
 | `int Month { get; }` | `month(): int`, `monthEnum(): Month` | |
 | `int Day { get; }` | `day(): int` | |
@@ -44,7 +45,7 @@ lengths come from the BS table, 29 to 32 days, not from a fixed 30 or 31.
 | `static readonly NepaliDate MaxValue` | `NepaliDate::max(): self` | 2199-12-30 BS. |
 | `NepaliDate MonthEndDate()` | `lastDayOfMonth(): self` | |
 | `void Deconstruct(out int year, out int month, out int day)` | `toArray(): array{int, int, int}` | `[year, month, day]`. |
-| `bool IsLeapYear()` | `yearLength(): int` | The BS year length, 364 to 367 (`D-12`). |
+| `bool IsLeapYear()` | `yearLength(): int` | The BS year length, 364 to 367. |
 | `bool IsToday()` | `isToday(DateTimeZone $zone): bool` | |
 | `bool IsYesterday()` | `isYesterday(DateTimeZone $zone): bool` | |
 | `bool IsTomorrow()` | `isTomorrow(DateTimeZone $zone): bool` | |
@@ -133,13 +134,13 @@ NepaliDate::min()->isToday($zone); // => false
 | `static IEnumerable<NepaliDate> ...BatchProcessToNepaliDates(IEnumerable<DateTime> engDates, int batchSize = 1000)` | `fromGregorianBatch` | One batch function, not two. |
 | `static IEnumerable<DateTime> ...BatchProcessToEnglishDates(IEnumerable<NepaliDate> nepDates, int batchSize = 1000)` | `toGregorianBatch` | One batch function, not two. |
 | `sealed class NepaliDateTypeConverter : TypeConverter` | `fromYmd(int $n): self`, `toYmd(): int` | The packed `YYYYMMDD` integer. |
-| `class SystemTextJsonConverters.NepaliDateJsonConverter : JsonConverter<NepaliDate>` | `jsonSerialize(): string`, `fromJson(string $json): self` | `D-11`: a quoted `YYYY-MM-DD` string. |
-| `class SystemTextJsonConverters.NepaliDateObjectJsonConverter` | not ported | `D-11`: no object form. |
-| `class NewtonsoftJsonConverters.NepaliDateJsonConverter : JsonConverter<NepaliDate>` | not ported | `D-11`. |
-| `class NewtonsoftJsonConverters.NepaliDateObjectJsonConverter` | not ported | `D-11`. |
-| `class NepaliDateXmlSerializer : IXmlSerializable` | not ported | `D-11`: no XML form. |
-| `static JsonSerializerOptions SerializationExtensions.ConfigureForNepaliDate(this JsonSerializerOptions options, bool useObjectFormat = false)` | not ported | `D-11`. |
-| `static JsonSerializerSettings SerializationExtensions.ConfigureForNepaliDate(this JsonSerializerSettings settings, bool useObjectFormat = false)` | not ported | `D-11`. |
+| `class SystemTextJsonConverters.NepaliDateJsonConverter : JsonConverter<NepaliDate>` | `jsonSerialize(): string`, `fromJson(string $json): self` | A quoted `YYYY-MM-DD` string. |
+| `class SystemTextJsonConverters.NepaliDateObjectJsonConverter` | not ported | No object form. |
+| `class NewtonsoftJsonConverters.NepaliDateJsonConverter : JsonConverter<NepaliDate>` | not ported | |
+| `class NewtonsoftJsonConverters.NepaliDateObjectJsonConverter` | not ported | |
+| `class NepaliDateXmlSerializer : IXmlSerializable` | not ported | No XML form. |
+| `static JsonSerializerOptions SerializationExtensions.ConfigureForNepaliDate(this JsonSerializerOptions options, bool useObjectFormat = false)` | not ported | |
+| `static JsonSerializerSettings SerializationExtensions.ConfigureForNepaliDate(this JsonSerializerSettings settings, bool useObjectFormat = false)` | not ported | |
 
 ```php
 NepaliDate::fromGregorian(new DateTimeImmutable('2024-07-30 23:59:59'))->isoformat(); // => '2081-04-15'
@@ -180,10 +181,10 @@ NepaliDate::fromGregorianBatch([]); // => []
 
 | C# | PHP | Notes |
 |---|---|---|
-| `NepaliDate AddMonths(double months, bool awayFromMonthEnd = false)` | `addMonths(int $months, MonthOverflow $overflow = MonthOverflow::Clamp): self` | Whole months; `D-02`. |
-| `NepaliDate AddDays(double days)` | `addDays(int $days): self` | Whole days; `D-03`. |
+| `NepaliDate AddMonths(double months, bool awayFromMonthEnd = false)` | `addMonths(int $months, MonthOverflow $overflow = MonthOverflow::Clamp): self` | Whole months. |
+| `NepaliDate AddDays(double days)` | `addDays(int $days): self` | Whole days. |
 | `NepaliDate AddYears(int years, bool awayFromMonthEnd = false)` | `addYears(int $years, MonthOverflow $overflow = MonthOverflow::Clamp): self` | Same modes. |
-| `TimeSpan Subtract(NepaliDate nepDateTo)` | `daysUntil(NepaliDate $other): int`, `diff(NepaliDate $other): DateDiff` | `other - this`; `D-07`. |
+| `TimeSpan Subtract(NepaliDate nepDateTo)` | `daysUntil(NepaliDate $other): int`, `diff(NepaliDate $other): DateDiff` | `other - this`. |
 | `static TimeSpan operator -(NepaliDate d1, NepaliDate d2)` | no operator | The PHP column: "no operator; use `daysUntil`". |
 
 ```php
@@ -196,7 +197,7 @@ $date->addMonths(-2)->isoformat(); // => '2081-02-32'
 $date->addYears(1)->isoformat(); // => '2082-04-31'
 ```
 
-The sign of the day difference has two names (`D-07`): `daysUntil($other)` is `other - this`, and
+The sign of the day difference has two names: `daysUntil($other)` is `other - this`, and
 the C# operator direction, `this - other`, is its negation.
 
 ```php
@@ -286,7 +287,7 @@ $date->format('\\'); // => '\\'
 ```
 
 `MMM` for Ashad and Ashoj is the one deliberate formatting change: C# writes `Ash` for both, the
-port writes `Asa` and `Aso` (`D-04`).
+port writes `Asa` and `Aso`.
 
 ```php
 NepaliDate::fromBs(2081, 3, 1)->format('MMM'); // => 'Asa'
@@ -314,9 +315,9 @@ NepaliDate::fromBs(1901, 1, 1)->toShortString(lang: Lang::Ne); // => '१९०�
 | C# | PHP | Notes |
 |---|---|---|
 | `static NepaliDate Parse(string rawNepaliDate)` | `NepaliDate::parse(string $text): self` | Strict. |
-| `static NepaliDate Parse(string rawNepaliDate, bool autoAdjust, bool monthInMiddle = true)` | not ported | `D-05`, `D-06`. |
+| `static NepaliDate Parse(string rawNepaliDate, bool autoAdjust, bool monthInMiddle = true)` | not ported | |
 | `static bool TryParse(string rawNepDate, out NepaliDate result)` | `NepaliDate::tryParse(string $text): ?self` | `null` on failure. |
-| `static bool TryParse(string rawNepDate, out NepaliDate result, bool autoAdjust, bool monthInMiddle = true)` | not ported | `D-05`, `D-06`. |
+| `static bool TryParse(string rawNepDate, out NepaliDate result, bool autoAdjust, bool monthInMiddle = true)` | not ported | |
 | `static NepaliDate IParsable<NepaliDate>.Parse(string, IFormatProvider)` and `TryParse` | `parse` | `IParsable` has no PHP equivalent; the method is the interface. |
 | `static NepaliDate ISpanParsable<NepaliDate>.Parse(ReadOnlySpan<char>, IFormatProvider)` and `TryParse` | `parse` | No span type. |
 | `static NepaliDate SmartDateParser.Parse(string input)` | `NepaliDate::parseLenient(string $text): self` | |
@@ -324,7 +325,7 @@ NepaliDate::fromBs(1901, 1, 1)->toShortString(lang: Lang::Ne); // => '१९०�
 | `sealed class InvalidNepaliDateFormatException : FormatException` | `NepDateException` with `kind(): ErrorKind` | |
 
 The strict parser takes year, month and day in that order. Separators are `- / . _ \ space | ।`,
-leading, trailing and repeated separators are ignored, and Devanagari digits are accepted (`D-05`).
+leading, trailing and repeated separators are ignored, and Devanagari digits are accepted.
 
 ```php
 NepaliDate::parse('2080/05/15')->isoformat(); // => '2080-05-15'
@@ -352,7 +353,7 @@ NepaliDate::tryParse('not a date'); // => null
 ```
 
 The lenient parser falls back to month names, era markers, Devanagari digits and any order of the
-three numbers, and never expands a two digit year (`D-06`):
+three numbers, and never expands a two digit year:
 
 ```php
 NepaliDate::parseLenient('15 Shrawan 2080')->isoformat(); // => '2080-04-15'
@@ -370,15 +371,15 @@ NepaliDate::tryParseLenient('Shrawan Bhadra 2080'); // => null
 | C# | PHP | Notes |
 |---|---|---|
 | `readonly struct NepaliDateRange : IEnumerable<NepaliDate>, IEquatable<NepaliDateRange>` | `NepaliDateRange` | Inclusive, never empty, `IteratorAggregate`. |
-| `NepaliDateRange(NepaliDate start, NepaliDate end)` | `NepaliDateRange::of(NepaliDate $start, NepaliDate $end): self` | Refuses a start after the end (`D-01`). |
+| `NepaliDateRange(NepaliDate start, NepaliDate end)` | `NepaliDateRange::of(NepaliDate $start, NepaliDate $end): self` | Refuses a start after the end. |
 | `NepaliDate Start { get; }` | `start(): NepaliDate` | |
 | `NepaliDate End { get; }` | `end(): NepaliDate` | |
-| `bool IsEmpty { get; }` | not exposed | `D-01`: ranges are never empty. |
+| `bool IsEmpty { get; }` | not exposed | Ranges are never empty. |
 | `int Length { get; }` | `count(): int` | Inclusive number of days. |
 | `static NepaliDateRange SingleDay(NepaliDate date)` | `singleDay(NepaliDate $day): self` | |
 | `static NepaliDateRange FromDayCount(NepaliDate start, int days)` | `fromDayCount(NepaliDate $start, int $days): self` | |
 | `static NepaliDateRange ForMonth(int year, int month)` | `forMonth(int $year, int $month): self` | |
-| `static NepaliDateRange ForFiscalYear(int fiscalYear)` | `(new FiscalYear($fy))->range()` | `D-08`. |
+| `static NepaliDateRange ForFiscalYear(int fiscalYear)` | `(new FiscalYear($fy))->range()` | |
 | `static NepaliDateRange ForCalendarYear(int year)` | `forYear(int $year): self` | |
 | `static NepaliDateRange CurrentMonth()` | `currentMonth(DateTimeZone $zone): self` | |
 | `static NepaliDateRange CurrentFiscalYear()` | `currentFiscalYear(DateTimeZone $zone): self` | |
@@ -386,18 +387,18 @@ NepaliDate::tryParseLenient('Shrawan Bhadra 2080'); // => null
 | `bool Contains(NepaliDate date)` | `contains(NepaliDate $date): bool` | |
 | `bool Contains(NepaliDateRange other)` | `containsRange(NepaliDateRange $other): bool` | |
 | `bool Overlaps(NepaliDateRange other)` | `overlaps(NepaliDateRange $other): bool` | |
-| `bool IsAdjacentTo(NepaliDateRange other)` | `isAdjacentTo(NepaliDateRange $other): bool` | `D-16`. |
-| `NepaliDateRange Intersect(NepaliDateRange other)` | `intersect(NepaliDateRange $other): ?self` | `null` when disjoint; `D-01`, `D-16`. |
+| `bool IsAdjacentTo(NepaliDateRange other)` | `isAdjacentTo(NepaliDateRange $other): bool` | |
+| `NepaliDateRange Intersect(NepaliDateRange other)` | `intersect(NepaliDateRange $other): ?self` | `null` when disjoint. |
 | `NepaliDateRange Union(NepaliDateRange other)` | `union(NepaliDateRange $other): self` | The smallest covering range. |
 | `NepaliDateRange[] Except(NepaliDateRange other)` | `except(NepaliDateRange $other): array` | Zero, one or two ranges. |
-| `NepaliDateRange[] SplitByMonth()` | `splitByMonth(): array` | `D-16`. |
-| `NepaliDateRange[] SplitByFiscalQuarter()` | `splitByFiscalQuarter(): array` | `D-16`. |
-| `IEnumerable<NepaliDate> DatesWithInterval(int interval)` | `datesWithInterval(int $step = 1): array` | `D-16`. |
-| `IEnumerable<NepaliDate> WorkingDays(bool excludeSunday = false)` | `workingDays(bool $excludeSunday = false): array` | `D-16`. |
-| `IEnumerable<NepaliDate> WeekendDays(bool includeSunday = true)` | `weekendDays(bool $includeSunday = true): array` | `D-16`. |
+| `NepaliDateRange[] SplitByMonth()` | `splitByMonth(): array` | |
+| `NepaliDateRange[] SplitByFiscalQuarter()` | `splitByFiscalQuarter(): array` | |
+| `IEnumerable<NepaliDate> DatesWithInterval(int interval)` | `datesWithInterval(int $step = 1): array` | |
+| `IEnumerable<NepaliDate> WorkingDays(bool excludeSunday = false)` | `workingDays(bool $excludeSunday = false): array` | |
+| `IEnumerable<NepaliDate> WeekendDays(bool includeSunday = true)` | `weekendDays(bool $includeSunday = true): array` | |
 | `IEnumerator<NepaliDate> GetEnumerator()` | `getIterator(): Traversable` | Every day, start to end. |
 | `override string ToString()` | `__toString(): string` | `start - end`. |
-| `string ToString(DateFormats format, Separators separator = Separators.ForwardSlash)` | `toStringWith(DateOrder $order = Ymd, Separator $separator = Slash, Lang $lang = En): string` | `D-15`. |
+| `string ToString(DateFormats format, Separators separator = Separators.ForwardSlash)` | `toStringWith(DateOrder $order = Ymd, Separator $separator = Slash, Lang $lang = En): string` | |
 | `Equals`, `GetHashCode`, `operator ==`, `operator !=` | `equals(NepaliDateRange $other): bool` | Value equality of the bounds. |
 
 ```php
@@ -470,7 +471,7 @@ count(iterator_to_array($range, false)); // => 11
 ```
 
 Every helper stops at the last date instead of throwing, so a range that reaches 2199-12-30 still
-answers (`D-16`):
+answers:
 
 ```php
 $tail = NepaliDateRange::of(NepaliDate::max(), NepaliDate::max());
@@ -485,7 +486,7 @@ $tail->isAdjacentTo(NepaliDateRange::singleDay(NepaliDate::fromBs(2081, 4, 10)))
 | C# | PHP | Notes |
 |---|---|---|
 | `enum FiscalYearQuarters` | `Quarter` enum | `Q1` to `Q4`. |
-| `NepaliDate FiscalYearStartDate(int yearOffset = 0)` | `FiscalYear::containing($date)->start()` | `D-08` replaces the instance offsets. |
+| `NepaliDate FiscalYearStartDate(int yearOffset = 0)` | `FiscalYear::containing($date)->start()` | Replaces the instance offsets. |
 | `NepaliDate FiscalYearEndDate(int yearOffset = 0)` | `->end()` | |
 | `(NepaliDate startDate, NepaliDate endDate) FiscalYearStartAndEndDate(int yearOffset = 0)` | `->range()` | |
 | `NepaliDate FiscalYearQuarterStartDate(FiscalYearQuarters q = Current, int yearOffset = 0)` | `->quarterRange(Quarter $quarter)->start()` | |
@@ -494,9 +495,9 @@ $tail->isAdjacentTo(NepaliDateRange::singleDay(NepaliDate::fromBs(2081, 4, 10)))
 | `static NepaliDate GetFiscalYearStartDate(int fiscalYear)` | `(new FiscalYear($fy))->start()` | |
 | `static NepaliDate GetFiscalYearEndDate(int fiscalYear)` | `(new FiscalYear($fy))->end()` | |
 | `static (NepaliDate, NepaliDate) GetFiscalYearStartAndEndDate(int fiscalYear)` | `(new FiscalYear($fy))->range()` | |
-| `static NepaliDate GetFiscalYearQuarterStartDate(int fiscalYear, int month)` | not ported | `D-08`: the fiscal-year value covers it. |
-| `static NepaliDate GetFiscalYearQuarterEndDate(int fiscalYear, int month)` | not ported | `D-08`. |
-| `static (NepaliDate, NepaliDate) GetFiscalYearQuarterStartAndEndDate(int fiscalYear, int month)` | not ported | `D-08`. |
+| `static NepaliDate GetFiscalYearQuarterStartDate(int fiscalYear, int month)` | not ported | The fiscal-year value covers it. |
+| `static NepaliDate GetFiscalYearQuarterEndDate(int fiscalYear, int month)` | not ported | |
+| `static (NepaliDate, NepaliDate) GetFiscalYearQuarterStartAndEndDate(int fiscalYear, int month)` | not ported | |
 
 A fiscal year starts on 1 Shrawan and ends on the last day of Ashad of the next BS year. For a date
 in months 1 to 3 the containing fiscal year started in the previous BS year.
@@ -544,7 +545,7 @@ NepaliDate::fromBs(2081, 1, 1)->quarter(); // => Quarter::Q4
 ## 8. Patro
 
 The patro lives in `sanamhub/nepdate-patro`, namespace `NepDate\Patro`, and depends on the core
-package. `D-13` keeps it out of core: the core package has no tithi, holiday or event data.
+package. The core package has no tithi, holiday or event data.
 
 | C# | PHP | Notes |
 |---|---|---|
@@ -610,20 +611,20 @@ ErrorKind::InvalidDay->value; // => 'invalid_day'
 
 ## Rows that are not ported
 
-`shared/spec/API.md` keeps these C# members outside the port surface, and each keeps its reason:
+The hub's API list keeps these C# members outside the port surface, each for a reason:
 
 | C# | Why |
 |---|---|
-| The `autoAdjust` constructor and parse overloads | `D-05`, `D-06`: replaced by the strict and the lenient parser. |
-| `IsDefault` | `D-01`: a PHP value cannot be an invalid date, so there is no zero value. |
+| The `autoAdjust` constructor and parse overloads | Replaced by the strict and the lenient parser. |
+| `IsDefault` | A PHP value cannot be an invalid date, so there is no zero value. |
 | `CompareTo(object)`, `GetHashCode()` | The language has typed comparison and no hash contract. |
-| The object JSON form, the Newtonsoft and XML adapters, the configuration helpers | `D-11`: the native hook and the `YYYYMMDD` integer only. |
+| The object JSON form, the Newtonsoft and XML adapters, the configuration helpers | The native hook and the `YYYYMMDD` integer only. |
 | `TryFormat` | A PHP string is never too short, so formatting returns a string. |
-| The static `(year, month)` fiscal quarter helpers | `D-08`: the fiscal-year value covers them. |
-| `IsEmpty` | `D-01`: ranges are never empty. |
+| The static `(year, month)` fiscal quarter helpers | The fiscal-year value covers them. |
+| `IsEmpty` | Ranges are never empty. |
 
 The C# `-` operator has no PHP member: PHP has no operator overloading, so `daysUntil` is the only
-day difference, and its direction is `other - this` (`D-07`).
+day difference, and its direction is `other - this`.
 
 ## Conventions
 

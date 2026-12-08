@@ -152,8 +152,8 @@ final class NepaliDate implements Stringable, JsonSerializable
     }
 
     /**
-     * Reads the JSON form written by {@see jsonSerialize()}: a quoted `YYYY-MM-DD` string
-     * (D-11). Anything else, including a JSON `null`, is an invalid date.
+     * Reads the JSON form written by {@see jsonSerialize()}: a quoted `YYYY-MM-DD` string.
+     * Anything else, including a JSON `null`, is an invalid date.
      */
     public static function fromJson(string $json): self
     {

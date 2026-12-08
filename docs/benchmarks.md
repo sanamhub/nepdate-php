@@ -1,6 +1,6 @@
 # Benchmarks
 
-B1 to B8 of `shared/spec/BENCHMARK.md` for this port, the two PHP libraries that
+B1 to B8 of the hub's [benchmark protocol](../shared/spec/BENCHMARK.md) for this port, the two PHP libraries that
 [`docs/competitors.md`](competitors.md) selects. The run
 is quiet: the machine was idle, the process was pinned to logical CPU 2 and the load was sampled
 before and during the run. It replaces the earlier preliminary figures.
